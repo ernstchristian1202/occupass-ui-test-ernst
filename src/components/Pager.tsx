@@ -50,3 +50,5 @@ export default function Pager({
     </div>
   );
 }
+
+export { Pager };

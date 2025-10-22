@@ -1,9 +1,11 @@
 import { createBrowserRouter } from 'react-router-dom';
 import App from './App';
-import CustomersPage from './pages/customers/CustomersPage';
-import CustomerDetailPage from './pages/customers/CustomerDetailPage';
-import OrdersPage from './pages/orders/OrdersPage';
-import OrderDetailPage from './pages/orders/OrderDetailPage';
+import {
+  CustomerDetailPage,
+  CustomersPage,
+  OrderDetailPage,
+  OrdersPage,
+} from './pages';
 
 export const router = createBrowserRouter([
   {
