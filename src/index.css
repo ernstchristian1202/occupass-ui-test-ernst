@@ -26,3 +26,18 @@
 
 .btn-group > button { @apply rounded-none border-0; }
 .btn-group > button + button { @apply border-l border-gray-200; }
+
+.kv {
+  @apply grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2;
+}
+
+@keyframes spin { to { transform: rotate(360deg) } }
+
+.spinner {
+  @apply w-6 h-6 border-2 border-gray-300 border-t-gray-900 rounded-full;
+  animation: spin 1s linear infinite;
+}
+
+.table-overlay {
+  @apply absolute inset-0 bg-white/40 backdrop-blur-[1px] flex items-center justify-center;
+}
