@@ -1,35 +1,32 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { NavLink, Outlet } from 'react-router-dom';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <div className='bg-red-500'>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="bg-white/80 border-b border-gray-200 backdrop-blur">
+        <div className="container m-auto">
+          <nav className="flex items-center gap-3 h-14">
+            <a href="/" className="font-bold text-gray-900">Occupass UI Test</a>
+            <NavLink
+              to="/customers"
+              className={({isActive}) =>
+              `px-3 py-1.5 rounded-xl ${isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100'}`}
+            >
+              Customers
+            </NavLink>
+            <NavLink
+              to="/orders"
+              className={({isActive}) =>
+              `px-3 py-1.5 rounded-xl ${isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100'}`}
+            >
+              Orders
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+      <main className="container py-6 m-auto">
+        <Outlet />
+      </main>
+    </div>
+  );
 }
-
-export default App
